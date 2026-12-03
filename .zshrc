@@ -1,10 +1,3 @@
-
-
-# Only execute this file once per shell.
-if [ -n "$__ETC_ZSHRC_SOURCED" -o -n "$NOSYSZSHRC" ]; then return; fi
-__ETC_ZSHRC_SOURCED=1
-
-
 if [ -f ~/.aliases ]; then
         . ~/.aliases
 fi
@@ -30,26 +23,23 @@ unsetopt equals
 # Set zsh options.
 setopt autocd globdots interactive_comments prompt_subst
 setopt HIST_IGNORE_ALL_DUPS SHARE_HISTORY HIST_REDUCE_BLANKS
-# Enable autocompletion.
-autoload -U compinit && compinit
-
-# Read system-wide modifications.
-if test -f /etc/zshrc.local; then
-    . /etc/zshrc.local
-fi
 
 # Load plugins
-source /usr/share/zsh/site-functions/zsh-autosuggestions.zsh
-source /usr/share/zsh/site-functions/zsh-syntax-highlighting.zsh
+# zsh-autocomplete runs compinit itself, so it goes first and compinit is not called here.
 source /usr/share/zsh/site-functions/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+source /usr/share/zsh/site-functions/zsh-autosuggestions.zsh
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 
 # Arix's values
+# PATH additions live in ~/.zshenv
 alias cd='z'
-export PATH="$HOME/.cargo/bin:$PATH"
-fastfetch
 export OMA_CONFIG=~/.config
+
+# Show fastfetch only in a top-level terminal, not in nested shells or editor terminals.
+if [[ $SHLVL -eq 1 && -z $NVIM && $TERM_PROGRAM != vscode ]]; then
+    fastfetch
+fi
 
 # Gentoo functions
 accept() {
@@ -63,3 +53,6 @@ sudo nano "/etc/portage/package.use/$1"
 merge() {
 sudo emerge --ask "$@"
 }
+
+# Must stay last: highlights everything defined above.
+source /usr/share/zsh/site-functions/zsh-syntax-highlighting.zsh
