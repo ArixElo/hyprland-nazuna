@@ -61,5 +61,5 @@ sudo nano "/etc/portage/package.use/$1"
 }
 
 merge() {
-sudo emerge --ask $1
+sudo emerge --ask "$@"
 }
