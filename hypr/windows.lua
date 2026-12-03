@@ -1,7 +1,2 @@
-hl.window_rule({
-  name = "kitty-blur",
-  match = {
-    class = "kitty"
-  },
-  opacity = "0.6"
-})
+-- Window rules
+-- kitty transparency is set in kitty.conf (background_opacity), so text stays fully opaque.
