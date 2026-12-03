@@ -29,6 +29,7 @@ unsetopt equals
 
 # Set zsh options.
 setopt autocd globdots interactive_comments prompt_subst
+setopt HIST_IGNORE_ALL_DUPS SHARE_HISTORY HIST_REDUCE_BLANKS
 # Enable autocompletion.
 autoload -U compinit && compinit
 
