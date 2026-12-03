@@ -79,6 +79,7 @@ Apps:
 - `SUPER+C` ~ Opens VSCode,
 - `SUPER+D` ~ Opens Discord,
 - `SUPER+F` ~ Opens File Manager,
+- `SUPER+I` ~ Opens Claude,
 - `SUPER+G` ~ Opens Steam,
 - `SUPER+M` ~ Opens Pear Desktop (YouTube Music client, however you can change it to your preferred music player),
 - `SUPER+T` ~ Opens Telegram,
