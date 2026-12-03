@@ -19,8 +19,6 @@ hl.env("HYPRCURSOR_THEME", "Adwaita")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("GTK_THEME", "adw-gtk3:dark")
 
--- XCompose
-hl.env("XCOMPOSEFILE", "~/.XCompose")
 
 -- Config
 hl.config({
